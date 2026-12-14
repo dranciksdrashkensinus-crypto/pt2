@@ -1,0 +1,41 @@
+БЫСТРО И БЕСПЛАТНО (GitHub Pages НЕ подходит — нужен сервер)
+
+Я уже подготовил готовый сайт в папке gallery/:
+- главная лента (фото + видео)
+- кнопка "+" для загрузки с телефона/ПК
+- открытие фото/видео на весь экран
+- видно всем по одной ссылке
+
+Мне нельзя залогиниться в твои аккаунты, поэтому полностью "сам" задеплоить я не могу.
+Но тебе осталось всего 3 шага (5-10 минут).
+
+ШАГ 1 — Supabase (хранение файлов, бесплатно)
+1. https://supabase.com -> New project
+2. Storage -> New bucket -> Name: photos -> Public bucket: ON -> Create
+3. Settings -> API -> скопируй:
+   - Project URL
+   - service_role key (секретный)
+
+ШАГ 2 — GitHub (залить код)
+1. https://github.com -> New repository
+2. Add file -> Upload files
+3. Перетащи СОДЕРЖИМОЕ папки gallery (не саму папку):
+   server.js, package.json, render.yaml, README.md, .gitignore и папку public/
+4. Commit changes
+
+ШАГ 3 — Render (сайт по ссылке, бесплатно)
+1. https://render.com -> войти через GitHub
+2. New + -> Web Service -> выбрать репозиторий
+3. Указать:
+   - Build Command: npm install
+   - Start Command: npm start
+   - Instance Type: Free
+4. Environment Variables:
+   - SUPABASE_URL = (Project URL из шага 1)
+   - SUPABASE_KEY = (service_role key из шага 1)
+5. Deploy Web Service -> получишь ссылку https://ТВОЕ-ИМЯ.onrender.com
+
+(Опционально, чтобы не засыпал) 
+https://uptimerobot.com -> Add New Monitor -> HTTP(s) -> вставь ссылку -> 5 минут.
+
+Готово. Открываешь ссылку с телефона/ПК, нажимаешь "+" и загружаешь фото/видео.
