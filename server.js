@@ -26,7 +26,7 @@ const PAGE_SIZE = 48;
 
 const SUPABASE_URL = (process.env.SUPABASE_URL || '').replace(/\/+$/, '');
 const SUPABASE_KEY = process.env.SUPABASE_KEY || '';
-const BUCKET = 'photos';
+const BUCKET = process.env.SUPABASE_BUCKET || 'photos';
 const CLOUD = Boolean(SUPABASE_URL && SUPABASE_KEY);
 
 const MIME_TO_EXT = {
